@@ -1,0 +1,1097 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Christmas Secret for Enma ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Quicksand:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --wine: #572b3b;
+    --wine-dark: #321925;
+    --rose: #a76d79;
+    --cream: #fff8ed;
+    --gold: #e8c98d;
+    --soft-gold: #f4e3bd;
+    --text: #49313a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #271923;
+    color: var(--cream);
+    font-family: 'Quicksand', sans-serif;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(151, 92, 113, .20), transparent 35%),
+        radial-gradient(circle at 80% 75%, rgba(194, 145, 105, .13), transparent 35%);
+}
+
+.screen {
+    position: relative;
+    z-index: 1;
+    display: none;
+    min-height: 100vh;
+    padding: 45px 20px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: appear .8s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.content {
+    width: min(720px, 100%);
+    margin: auto;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: .75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+h1, h2 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: clamp(2.7rem, 7vw, 5rem);
+    line-height: 1.1;
+    color: var(--cream);
+}
+
+h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin-bottom: 15px;
+}
+
+.script {
+    font-family: 'Parisienne', cursive;
+    color: var(--gold);
+}
+
+.description {
+    max-width: 520px;
+    margin: 18px auto 28px;
+    line-height: 1.9;
+    color: #e8d8d8;
+    font-size: .98rem;
+}
+
+.gold-button {
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+    background: linear-gradient(135deg, #d6b47c, #f0d9a9);
+    color: #422532;
+    padding: 13px 28px;
+    font-size: .9rem;
+    font-weight: 700;
+    transition: .3s ease;
+    box-shadow: 0 5px 25px rgba(232, 201, 141, .12);
+}
+
+.gold-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(232, 201, 141, .3);
+}
+
+.outline-button {
+    border: 1px solid rgba(232, 201, 141, .65);
+    background: transparent;
+    color: var(--soft-gold);
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-size: .85rem;
+    transition: .3s;
+}
+
+.outline-button:hover {
+    background: rgba(232, 201, 141, .12);
+    transform: translateY(-2px);
+}
+
+.back-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 20;
+    background: rgba(255, 248, 237, .08);
+    color: var(--cream);
+    border: 1px solid rgba(255, 248, 237, .25);
+    border-radius: 30px;
+    padding: 10px 17px;
+    font-size: .8rem;
+    backdrop-filter: blur(8px);
+}
+
+.back-button:hover {
+    background: rgba(255, 248, 237, .16);
+}
+
+/* INTRO */
+
+.intro-star {
+    display: block;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .45; transform: scale(.9); }
+    to { opacity: 1; transform: scale(1.12); }
+}
+
+/* SECRET ROOM */
+
+.room-content {
+    width: min(850px, 100%);
+}
+
+.room-card {
+    margin-top: 30px;
+    padding: 30px 22px;
+    border: 1px solid rgba(232, 201, 141, .25);
+    border-radius: 24px;
+    background: rgba(255, 248, 237, .055);
+    backdrop-filter: blur(10px);
+}
+
+.keepsakes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.keepsake {
+    min-height: 165px;
+    padding: 22px 12px;
+    background: rgba(255, 248, 237, .07);
+    border: 1px solid rgba(232, 201, 141, .25);
+    border-radius: 18px;
+    color: var(--cream);
+    transition: .3s;
+}
+
+.keepsake:hover:not(:disabled) {
+    transform: translateY(-6px);
+    background: rgba(232, 201, 141, .12);
+    border-color: var(--gold);
+}
+
+.keepsake:disabled {
+    cursor: default;
+    opacity: .8;
+}
+
+.keepsake .symbol {
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+.keepsake strong {
+    display: block;
+    font-size: .9rem;
+    margin-bottom: 7px;
+}
+
+.keepsake small {
+    color: #d8c5c8;
+    font-size: .72rem;
+}
+
+.keepsake.found {
+    border-color: var(--gold);
+    background: rgba(232, 201, 141, .13);
+}
+
+.progress-text {
+    color: var(--soft-gold);
+    font-size: .85rem;
+    margin: 15px 0 8px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.12);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    border-radius: inherit;
+    transition: width .4s;
+}
+
+#giftButton {
+    margin-top: 25px;
+    opacity: .4;
+}
+
+#giftButton:disabled {
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* KEEPSAKE MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 8, 14, .78);
+    backdrop-filter: blur(8px);
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-card {
+    width: min(430px, 100%);
+    padding: 38px 28px;
+    background: #fff6e9;
+    color: var(--text);
+    border-radius: 22px;
+    box-shadow: 0 20px 80px rgba(0,0,0,.35);
+    animation: modalPop .4s ease;
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-symbol {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.modal-card h2 {
+    font-size: 2rem;
+    color: var(--wine);
+}
+
+.modal-card p {
+    line-height: 1.8;
+    margin: 15px 0 25px;
+    font-size: .92rem;
+}
+
+/* GIFT */
+
+.gift-box {
+    font-size: 7rem;
+    margin: 25px 0;
+    cursor: pointer;
+    display: inline-block;
+    filter: drop-shadow(0 8px 18px rgba(232, 201, 141, .2));
+    animation: giftFloat 2s ease-in-out infinite;
+}
+
+@keyframes giftFloat {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+.gift-box.opened {
+    animation: giftOpen .7s ease forwards;
+}
+
+@keyframes giftOpen {
+    50% { transform: scale(1.35) rotate(8deg); opacity: .6; }
+    100% { transform: scale(.2); opacity: 0; }
+}
+
+.gift-note {
+    display: none;
+    max-width: 480px;
+    margin: 25px auto;
+    padding: 25px;
+    border: 1px solid rgba(232, 201, 141, .45);
+    border-radius: 18px;
+    background: rgba(255, 248, 237, .08);
+    line-height: 1.9;
+    animation: appear .8s ease;
+}
+
+.gift-note.show {
+    display: block;
+}
+
+/* GALLERY */
+
+.gallery-content {
+    width: min(700px, 100%);
+}
+
+.gallery-frame {
+    width: min(340px, 90%);
+    margin: 28px auto 20px;
+    padding: 13px 13px 20px;
+    background: #fff9ef;
+    box-shadow: 0 15px 45px rgba(0,0,0,.35);
+    transform: rotate(-1deg);
+    transition: transform .3s;
+}
+
+.gallery-frame:hover {
+    transform: rotate(0deg) translateY(-4px);
+}
+
+.gallery-frame img {
+    display: block;
+    width: 100%;
+    height: 340px;
+    object-fit: contain;
+    object-position: center;
+    background: #e9dccb;
+}
+
+.gallery-caption {
+    color: #59434a;
+    font-family: 'Parisienne', cursive;
+    font-size: 1.5rem;
+    margin-top: 15px;
+}
+
+.photo-count {
+    color: var(--soft-gold);
+    font-size: .8rem;
+    letter-spacing: 2px;
+    margin: 15px 0;
+}
+
+.gallery-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* LETTER */
+
+.letter-paper {
+    width: min(580px, 100%);
+    margin: 25px auto;
+    padding: clamp(25px, 6vw, 45px);
+    background: #fff6e9;
+    color: #49313a;
+    border-radius: 5px;
+    text-align: left;
+    box-shadow: 0 15px 50px rgba(0,0,0,.3);
+    line-height: 1.9;
+    animation: appear .8s ease;
+}
+
+.letter-paper .letter-title {
+    font-family: 'Parisienne', cursive;
+    font-size: 2rem;
+    color: var(--wine);
+    margin-bottom: 20px;
+}
+
+.letter-paper p {
+    margin-bottom: 15px;
+    font-size: .92rem;
+}
+
+.signature {
+    font-family: 'Parisienne', cursive;
+    font-size: 1.6rem;
+    color: var(--wine);
+    margin-top: 22px;
+}
+
+/* FINAL SCREEN */
+
+#finalScreen {
+    overflow: hidden;
+}
+
+.final-content {
+    position: relative;
+    z-index: 2;
+    width: min(650px, 100%);
+}
+
+.final-star {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: var(--gold);
+    animation: twinkle 2s infinite alternate;
+}
+
+.final-message {
+    max-width: 470px;
+    margin: 20px auto 30px;
+    color: #e8d8d8;
+    line-height: 2;
+}
+
+.final-instruction {
+    font-size: .75rem;
+    letter-spacing: 2px;
+    color: #cdb4bf;
+    margin-top: 35px;
+    animation: twinkle 2s infinite alternate;
+}
+
+#magicCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+    .screen {
+        padding: 75px 18px 35px;
+    }
+
+    .keepsakes {
+        gap: 9px;
+    }
+
+    .keepsake {
+        min-height: 140px;
+        padding: 17px 7px;
+    }
+
+    .keepsake .symbol {
+        font-size: 2rem;
+    }
+
+    .keepsake strong {
+        font-size: .75rem;
+    }
+
+    .keepsake small {
+        font-size: .65rem;
+    }
+
+    .gallery-frame img {
+        height: min(340px, 75vw);
+    }
+
+    .back-button {
+        top: 12px;
+        left: 12px;
+    }
+}
+
+@media(max-width: 380px) {
+    .keepsakes {
+        grid-template-columns: 1fr;
+    }
+
+    .keepsake {
+        min-height: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<div class="ambient"></div>
+<canvas id="magicCanvas"></canvas>
+
+<button class="back-button" onclick="goBack()">← Back</button>
+
+<!-- INTRO -->
+<section class="screen active" id="intro">
+    <div class="content">
+        <span class="intro-star">✦</span>
+        <p class="eyebrow">A little place beyond the stars</p>
+        <h1>One last little<br><span class="script">Christmas surprise.</span></h1>
+        <p class="description">
+            You made it through the snow, found the stars,
+            and followed the little trail of magic.
+            But there's one more place waiting for you.
+        </p>
+        <button class="gold-button" onclick="showScreen('room')">
+            Enter the little room ✧
+        </button>
+    </div>
+</section>
+
+<!-- SECRET ROOM -->
+<section class="screen" id="room">
+    <div class="content room-content">
+        <p class="eyebrow">The room beyond the stars</p>
+        <h2>A little room, just for you.</h2>
+        <p class="description">
+            There are three little keepsakes hidden here.
+            Each one holds a tiny reminder worth keeping.
+            Go ahead, explore. ♡
+        </p>
+
+        <div class="room-card">
+            <div class="keepsakes">
+
+                <button class="keepsake" id="keep0" onclick="openKeepsake(0)">
+                    <span class="symbol">🕯️</span>
+                    <strong>Little Light</strong>
+                    <small>Something to remember</small>
+                </button>
+
+                <button class="keepsake" id="keep1" onclick="openKeepsake(1)">
+                    <span class="symbol">❄️</span>
+                    <strong>Snowflake</strong>
+                    <small>A little reminder</small>
+                </button>
+
+                <button class="keepsake" id="keep2" onclick="openKeepsake(2)">
+                    <span class="symbol">🔔</span>
+                    <strong>Christmas Bell</strong>
+                    <small>A wish for you</small>
+                </button>
+
+            </div>
+
+            <p class="progress-text" id="progressText">0 of 3 keepsakes found</p>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <button class="gold-button" id="giftButton" disabled onclick="showScreen('gift')">
+                Something is waiting for you ♡
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- KEEPSAKE MODAL -->
+<div class="modal" id="keepsakeModal">
+    <div class="modal-card">
+        <div class="modal-symbol" id="modalSymbol">🕯️</div>
+        <h2 id="modalTitle">A Little Light</h2>
+        <p id="modalMessage"></p>
+        <button class="gold-button" onclick="closeKeepsake()">Keep this little reminder ♡</button>
+    </div>
+</div>
+
+<!-- GIFT -->
+<section class="screen" id="gift">
+    <div class="content">
+        <p class="eyebrow">A present from the little room</p>
+        <h2>Oh, look what we found.</h2>
+        <p class="description">
+            All three keepsakes have led you here.
+            There's a little something waiting inside.
+        </p>
+
+        <div class="gift-box" id="giftBox" onclick="openGift()">🎁</div>
+        <p class="description" id="giftHint">Tap the gift to unwrap it.</p>
+
+        <div class="gift-note" id="giftNote">
+            <h2 class="script" style="color:var(--gold);">A little collection of moments</h2>
+            <p>
+                Some things are too lovely to leave tucked away.
+                So here's a little collection of memories,
+                just for you. ♡
+            </p>
+            <button class="gold-button" onclick="showScreen('gallery')">
+                See your little collection ✧
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="screen" id="gallery">
+    <div class="content gallery-content">
+        <p class="eyebrow">A little collection of memories</p>
+        <h2>Moments worth keeping.</h2>
+        <p class="description">
+            A few little snapshots, gathered in one place.
+            Take your time. ♡
+        </p>
+
+        <div class="gallery-frame">
+            <img src="2.png" id="galleryPhoto" alt="Christmas photo 1">
+            <div class="gallery-caption" id="galleryCaption">
+                A little something to remember ♡
+            </div>
+        </div>
+
+        <div class="photo-count" id="photoCount">01 / 06</div>
+
+        <div class="gallery-controls">
+            <button class="outline-button" onclick="changePhoto(-1)">← Previous</button>
+            <button class="outline-button" onclick="changePhoto(1)">Next →</button>
+        </div>
+
+        <button class="gold-button" style="margin-top:30px;" onclick="showScreen('letter')">
+            One last thing ♡
+        </button>
+    </div>
+</section>
+
+<!-- SHORT FINAL MESSAGE -->
+<section class="screen" id="letter">
+    <div class="content">
+        <p class="eyebrow">Before you go...</p>
+        <h2 class="script" style="font-size:3rem;">A little note for you.</h2>
+
+        <div class="letter-paper">
+            <div class="letter-title">Ate Enma kooo,</div>
+
+            <p>
+                Sana na-enjoy mo itong little gift na itooo, I hope it made you happy,
+                I hope it made you smile.
+            </p>
+
+            <p>
+                Keep being the lovely person that you are, but don't
+                forget to take care of yourself, too. You deserve
+                softness, happiness, and all the beautiful things
+                life has yet to offer.
+            </p>
+
+            <p>
+                May God bless you with a very good year ahead, ate.
+                I hope you find the kind of love that makes your heart feel at home, 
+                and I hope you find the kind of happiness that makes your soul feel at peace.         
+            </p>
+
+            <p>
+                Always rooting for you, ate. Merry Christmas!
+                I hope the coming year treats you kindly.
+            </p>
+
+            <div class="signature">With love, Kesh. ♡</div>
+        </div>
+
+        <button class="gold-button" onclick="showFinal()">
+            Make one last wish ✨
+        </button>
+    </div>
+</section>
+
+<!-- FINAL MAGICAL SCREEN -->
+<section class="screen" id="finalScreen">
+    <div class="final-content">
+        <div class="final-star">✧</div>
+        <p class="eyebrow">A wish from this little corner of the universe</p>
+
+        <h1>Keep shining,<br><span class="script">ate Enma.</span></h1>
+
+        <p class="final-message">
+            May life be gentle with you, may your heart find its happiness,
+            and may you always have something beautiful to look forward to.
+            You deserve lovely things. Always.
+        </p>
+
+        <h2 class="script" style="color:var(--gold);">Merry Christmas, Ate Enma!</h2>
+
+        <p class="final-instruction">TAP ANYWHERE TO MAKE A WISH ✦</p>
+
+        <button class="outline-button" id="finishBtn" style="margin-top:35px;">
+            Return to the stars
+        </button>
+    </div>
+</section>
+
+<script>
+/* ACCESS CHECK */
+
+if (sessionStorage.getItem('xmas2_user') !== 'enma') {
+    window.location.href = 'enma1.html';
+}
+
+/* NAVIGATION */
+
+function $(id) {
+    return document.getElementById(id);
+}
+
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+    });
+
+    $(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack() {
+    window.location.href = 'enma2.html';
+}
+
+/* BACKGROUND STARS */
+
+const starCanvas = $('stars');
+const starCtx = starCanvas.getContext('2d');
+
+let stars = [];
+
+function resizeStars() {
+    starCanvas.width = window.innerWidth;
+    starCanvas.height = window.innerHeight;
+
+    stars = Array.from({ length: 100 }, () => ({
+        x: Math.random() * starCanvas.width,
+        y: Math.random() * starCanvas.height,
+        radius: Math.random() * 1.5 + .3,
+        alpha: Math.random(),
+        speed: Math.random() * .008 + .002
+    }));
+}
+
+function drawStars() {
+    starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+
+    stars.forEach(star => {
+        star.alpha += star.speed;
+
+        if (star.alpha > 1 || star.alpha < .15) {
+            star.speed *= -1;
+        }
+
+        starCtx.beginPath();
+        starCtx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        starCtx.fillStyle = `rgba(255, 231, 188, ${star.alpha})`;
+        starCtx.fill();
+    });
+
+    requestAnimationFrame(drawStars);
+}
+
+window.addEventListener('resize', resizeStars);
+resizeStars();
+drawStars();
+
+/* KEEPSAKES */
+
+const keepsakes = [
+    {
+        symbol: '🕯️',
+        title: 'Little Light',
+        message: 'For all the kindness you give so naturally. I hope you receive that same warmth in return, especially on the days you need it most.'
+    },
+    {
+        symbol: '❄️',
+        title: 'Snowflake',
+        message: 'A reminder that you do not have to have everything figured out. You are allowed to rest, take your time, and enjoy life as it comes.'
+    },
+    {
+        symbol: '🔔',
+        title: 'Christmas Bell',
+        message: 'A little wish for more laughter, more spontaneous chika, more beautiful memories, and maybe a little progress sa Kiyoshi chapter. HAHAHA!'
+    }
+];
+
+let foundKeepsakes = [];
+
+function openKeepsake(index) {
+    const item = keepsakes[index];
+
+    $('modalSymbol').textContent = item.symbol;
+    $('modalTitle').textContent = item.title;
+    $('modalMessage').textContent = item.message;
+
+    $('keepsakeModal').classList.add('show');
+
+    if (!foundKeepsakes.includes(index)) {
+        foundKeepsakes.push(index);
+        $('keep' + index).classList.add('found');
+        $('keep' + index).innerHTML = `
+            <span class="symbol">${item.symbol}</span>
+            <strong>${item.title}</strong>
+            <small>✦ Discovered</small>
+        `;
+
+        updateProgress();
+        playChime();
+    }
+}
+
+function closeKeepsake() {
+    $('keepsakeModal').classList.remove('show');
+}
+
+function updateProgress() {
+    const count = foundKeepsakes.length;
+
+    $('progressText').textContent = `${count} of 3 keepsakes found`;
+    $('progressFill').style.width = `${(count / 3) * 100}%`;
+
+    if (count === 3) {
+        $('giftButton').disabled = false;
+        $('giftButton').style.opacity = '1';
+        $('giftButton').textContent = 'Your little present awaits 🎁';
+    }
+}
+
+$('keepsakeModal').addEventListener('click', event => {
+    if (event.target === $('keepsakeModal')) {
+        closeKeepsake();
+    }
+});
+
+/* GIFT REVEAL */
+
+let giftOpened = false;
+
+function openGift() {
+    if (giftOpened) return;
+
+    giftOpened = true;
+
+    $('giftBox').classList.add('opened');
+    $('giftHint').textContent = 'A little magic, just for you...';
+
+    playChime();
+
+    setTimeout(() => {
+        $('giftBox').style.display = 'none';
+        $('giftHint').style.display = 'none';
+        $('giftNote').classList.add('show');
+        createSparkles(window.innerWidth / 2, window.innerHeight / 2, 35);
+    }, 650);
+}
+
+/* PHOTO GALLERY */
+
+const photos = [
+    '2.png',
+    '3.png',
+    '4.png',
+    '5.png',
+    '7.png',
+    '8.png'
+];
+
+const captions = [
+    'A little something to remember ♡',
+    'Another little moment ✨',
+    'A snapshot worth keeping',
+    'Something lovely, just because',
+    'A little piece of happiness',
+    'And one more for the road ♡'
+];
+
+let photoIndex = 0;
+
+function displayPhoto() {
+    $('galleryPhoto').src = photos[photoIndex];
+    $('galleryPhoto').alt = `Christmas photo ${photoIndex + 1}`;
+    $('galleryCaption').textContent = captions[photoIndex];
+    $('photoCount').textContent =
+        `${String(photoIndex + 1).padStart(2, '0')} / 06`;
+}
+
+function changePhoto(direction) {
+    photoIndex = (photoIndex + direction + photos.length) % photos.length;
+    displayPhoto();
+}
+
+/* SWIPE GALLERY ON MOBILE */
+
+let touchStartX = 0;
+
+$('galleryPhoto').addEventListener('touchstart', event => {
+    touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+$('galleryPhoto').addEventListener('touchend', event => {
+    const touchEndX = event.changedTouches[0].screenX;
+    const difference = touchEndX - touchStartX;
+
+    if (Math.abs(difference) > 45) {
+        changePhoto(difference < 0 ? 1 : -1);
+    }
+}, { passive: true });
+
+/* FINAL SCREEN */
+
+function showFinal() {
+    showScreen('finalScreen');
+    playChime();
+    createSparkles(window.innerWidth / 2, window.innerHeight / 2, 45);
+}
+
+/* MAGICAL TAP EFFECT */
+
+const magicCanvas = $('magicCanvas');
+const magicCtx = magicCanvas.getContext('2d');
+
+let particles = [];
+
+function resizeMagicCanvas() {
+    magicCanvas.width = window.innerWidth;
+    magicCanvas.height = window.innerHeight;
+}
+
+window.addEventListener('resize', resizeMagicCanvas);
+resizeMagicCanvas();
+
+function createSparkles(x, y, amount = 15) {
+    const symbols = ['✦', '✧', '♡', '⋆', '✨'];
+
+    for (let i = 0; i < amount; i++) {
+        particles.push({
+            x,
+            y,
+            vx: (Math.random() - .5) * 5,
+            vy: (Math.random() - .5) * 5 - 1,
+            life: 1,
+            size: Math.random() * 15 + 10,
+            symbol: symbols[Math.floor(Math.random() * symbols.length)],
+            rotation: Math.random() * 2
+        });
+    }
+}
+
+function animateMagic() {
+    magicCtx.clearRect(0, 0, magicCanvas.width, magicCanvas.height);
+
+    particles.forEach((particle, index) => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.vy -= .015;
+        particle.life -= .012;
+
+        magicCtx.save();
+        magicCtx.globalAlpha = Math.max(0, particle.life);
+        magicCtx.fillStyle = '#f4dfae';
+        magicCtx.font = `${particle.size}px serif`;
+        magicCtx.textAlign = 'center';
+        magicCtx.fillText(particle.symbol, particle.x, particle.y);
+        magicCtx.restore();
+
+        if (particle.life <= 0) {
+            particles.splice(index, 1);
+        }
+    });
+
+    requestAnimationFrame(animateMagic);
+}
+
+animateMagic();
+
+$('finalScreen').addEventListener('click', event => {
+    if (event.target.closest('button')) return;
+
+    createSparkles(event.clientX, event.clientY, 20);
+    playChime();
+});
+
+$('finishBtn').addEventListener('click', () => {
+    createSparkles(window.innerWidth / 2, window.innerHeight / 2, 60);
+
+    setTimeout(() => {
+        window.location.href = 'enma1.html';
+    }, 600);
+});
+/* LITTLE CHIME SOUND */
+
+let audioContext;
+
+function playChime() {
+    try {
+        audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+
+        if (audioContext.state === 'suspended') {
+            audioContext.resume();
+        }
+
+        const frequencies = [659.25, 783.99, 987.77];
+
+        frequencies.forEach((frequency, index) => {
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+
+            oscillator.type = 'sine';
+            oscillator.frequency.value = frequency;
+
+            gain.gain.setValueAtTime(.0001, audioContext.currentTime + index * .09);
+            gain.gain.exponentialRampToValueAtTime(.12, audioContext.currentTime + index * .09 + .03);
+            gain.gain.exponentialRampToValueAtTime(.0001, audioContext.currentTime + index * .09 + .5);
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            oscillator.start(audioContext.currentTime + index * .09);
+            oscillator.stop(audioContext.currentTime + index * .09 + .55);
+        });
+    } catch (error) {
+        // The experience still works if sound is unavailable.
+    }
+}
+</script>
+
+</body>
+</html>

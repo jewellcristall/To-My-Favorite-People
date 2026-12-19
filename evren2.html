@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A letter for Evren 🏮</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏮</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+/* Gate: must have entered the passcode on index.html.
+   Set REQUIRE_GAME to false to open this page directly without playing evren1 first. */
+const REQUIRE_GAME = true;
+try {
+  const ok = sessionStorage.getItem('xmas2_user') === 'evren' && sessionStorage.getItem('xmas2_key') === '275k9uwykgx';
+  if (!ok) location.replace('index.html');
+  else if (REQUIRE_GAME && sessionStorage.getItem('xmas2_evren1') !== 'done') location.replace('evren1.html');
+} catch (e) { location.replace('index.html'); }
+</script>
+<style>
+  :root{ --ice:#cfe6ff; --amber:#ffb454; --paper:#fff0cf; --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif; --sans:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:var(--sans);color:#eaf3ff;overflow:hidden;-webkit-tap-highlight-color:transparent;background:linear-gradient(180deg,#081533 0%,#16315f 55%,#2c5282 100%)}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+  .hidden{display:none !important}
+  #sky{position:fixed;inset:0;z-index:1;pointer-events:none}
+  .aur{position:fixed;inset:-10% -10% 30% -10%;z-index:1;pointer-events:none;opacity:.5;filter:blur(40px);transition:opacity 3s;
+    background:radial-gradient(ellipse at 25% 30%,rgba(80,220,170,.6),transparent 50%),radial-gradient(ellipse at 75% 20%,rgba(120,120,255,.55),transparent 50%);animation:drift 16s ease-in-out infinite alternate}
+  body.glow .aur{opacity:.9}
+  @keyframes drift{to{transform:translateX(6%) scale(1.08)}}
+  #scene{position:fixed;left:0;right:0;bottom:0;width:100%;height:55vh;z-index:2;pointer-events:none}
+  .vig{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(3,8,20,.6) 100%)}
+  .nav{position:fixed;z-index:30;left:14px;top:max(14px,env(safe-area-inset-top));font-size:.85rem;font-weight:700;color:#d3e6fa;opacity:.7;padding:8px;text-decoration:none}
+  .nav:hover{opacity:1}
+  .head{position:fixed;z-index:10;top:0;left:0;right:0;padding:max(44px,env(safe-area-inset-top)) 20px 0;text-align:center;pointer-events:none}
+  .head h1{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(2.4rem,9vw,4rem);line-height:1.05;text-shadow:0 0 30px rgba(255,200,120,.35)}
+  .head p{margin:8px auto 0;max-width:32ch;color:#d3e6fa;font-size:1.02rem;line-height:1.5}
+  .dock{position:fixed;z-index:12;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 14px max(26px,env(safe-area-inset-bottom))}
+  .btn{padding:13px 26px;border-radius:99px;font-weight:700;font-size:.95rem;transition:transform .12s}
+  .btn:active{transform:scale(.96)}
+  .btn.main{color:#3b1d08;background:linear-gradient(135deg,#ffe29a,var(--amber));box-shadow:0 0 26px rgba(255,180,84,.45)}
+  .btn.soft{color:var(--ice);box-shadow:inset 0 0 0 1.5px rgba(207,230,255,.45);background:rgba(8,21,51,.55);text-decoration:none;display:inline-block}
+
+  .lan{position:fixed;z-index:6;bottom:-170px;left:var(--x);width:var(--w);aspect-ratio:.8;animation:rise var(--dur) linear forwards;pointer-events:none}
+  @keyframes rise{to{transform:translateY(-135vh)}}
+  .sway{width:100%;height:100%;animation:sway 5s ease-in-out infinite alternate}
+  @keyframes sway{from{transform:translateX(-14px) rotate(-4deg)}to{transform:translateX(14px) rotate(4deg)}}
+  .lb{position:relative;width:100%;height:100%;border-radius:42% 42% 34% 34%/30% 30% 24% 24%;background:radial-gradient(ellipse at 50% 72%,#fff6c9,#ffb454 55%,#d9782a);box-shadow:0 0 50px 16px rgba(255,170,70,.5),inset 0 -12px 24px rgba(160,70,10,.35)}
+  .lb::before,.lb::after{content:"";position:absolute;left:18%;right:18%;height:7%;background:#7a3f14;border-radius:3px}
+  .lb::before{top:-3%} .lb::after{bottom:-3%}
+
+  .flash{position:fixed;inset:0;z-index:60;pointer-events:none;background:radial-gradient(circle at 50% 42%,#fff3c4,#ffb454 70%);opacity:1;transition:opacity 2.6s ease}
+  .flash.out{opacity:0}
+
+  .rd{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(3,8,20,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity 1.2s}
+  .rd.on{opacity:1;pointer-events:all}
+  .paper{width:min(100%,540px);max-height:88vh;overflow:auto;padding:38px 30px 28px;color:#4a2a14;border-radius:22px;text-align:left;
+    background:radial-gradient(ellipse at 50% 0%,#fffbe6,transparent 70%),linear-gradient(170deg,#fff6dc,var(--paper));
+    box-shadow:0 0 0 1px rgba(255,200,120,.6),0 0 90px 24px rgba(255,170,70,.45),0 30px 70px rgba(0,0,0,.6);
+    transform:scale(.4) translateY(14vh);opacity:0;transition:transform 1.6s cubic-bezier(.2,1.1,.3,1), opacity 1.2s}
+  .rd.on .paper{transform:none;opacity:1}
+  .paper .ln{font-family:var(--serif);font-weight:500;font-size:1.32rem;line-height:1.6;margin-bottom:1.1em;white-space:pre-line;opacity:0}
+  .rd.on .paper .ln{animation:soft 1.4s ease forwards;animation-delay:calc(var(--i) * .7s + 1.4s)}
+  @keyframes soft{from{opacity:0;filter:blur(5px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
+  .paper .greet{font-style:italic;font-weight:700;font-size:2.1rem;color:#8a3a0c}
+  .paper .sign{text-align:right;font-style:italic;font-weight:700;font-size:1.5rem;color:#8a3a0c}
+  .paper .foot{text-align:center;margin-top:8px}
+  .paper .btn{color:#fff3dc;background:linear-gradient(135deg,#c26a1a,#8a3a0c);box-shadow:0 5px 0 #5a2406}
+
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;animation-delay:0s !important;transition-duration:.01ms !important;transition-delay:0s !important} .paper .ln{opacity:1} }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="aur" aria-hidden="true"></div>
+<svg id="scene" viewBox="0 0 100 55" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<div class="vig" aria-hidden="true"></div>
+<a class="nav" href="evren1.html">← Back to the lanterns</a>
+
+<header class="head"><h1 id="h1"></h1><p id="sub"></p></header>
+<div class="dock hidden" id="dock"><button class="btn main" id="again">Read it again</button></div>
+
+<div class="rd" id="rd" role="dialog" aria-modal="true" aria-labelledby="pTitle"><div class="paper" id="paper"></div></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<script>
+/* =====================================================================
+   EDIT THIS PART: write your letter here.
+   - body: a blank line starts a new paragraph. A single line break stays a line break.
+   - Don't type a backtick (`) or the characters ${ in the letter.
+   - Leave ps as "" to hide it.
+   ===================================================================== */
+const CFG = {
+  letter: {
+    greeting: "Evrennnn,",
+    body: `If you're here na, then it means naibigay ko na sa iyo ang letter website na ito haha! It's not much, but I hope you like it. I know this is a bit early, sinakto ko nalang sa araw na hindi tayo lahat ganon ka-busy eh. But I do hope you have a wonderful holiday season and a happy new year!
+
+I hope this Christmas brings you happiness, peace, and little moments that make you genuinely smile. Sana naging kind ang year na 'to sa'yo, and if it hasn't always been, I hope the coming year makes up for the days that weren't so kind.
+
+One thing I hope you never forget is how much of a good person you are. You're someone who knows how to listen and make people feel heard, and I hope you know na those little things don't go unnoticed. You might not always realize it, but having someone who listens without making you feel judged is something special. And I hope you get to experience that same kind of comfort, too. You deserve to be heard just as much as you listen to others.
+
+As another year comes to an end, I'm wishing you more opportunities, answered prayers, unexpected blessings, and reasons to look forward to each day. Sana you get to experience more of the things that make you happy, achieve the things you've been quietly working towards, and find yourself in places where you feel appreciated. Whatever dreams you're keeping to yourself, I hope you get the chance to make them happen.
+
+And hey, I hope you remember na it's okay to have bad days, too. You don't always have to be okay, and you don't have to figure everything out on your own. Hindi mo kailangang laging may explanation or the right words just to let someone know that you're having a hard time. It's okay to be quiet, to take a break, and to allow yourself to feel whatever it is you're feeling. You don't have to carry everything by yourself.
+
+Sana alagaan mo rin palagi sarili mo, Evren. Huwag puro survive lang, ha? Make time to rest, enjoy the little things, laugh at random stuff, and do things that make you happy. You deserve to enjoy life, too, even on days when you feel like you're not doing enough.
+
+And if there's ever a time na gusto mong magkwento, mag-rant, or kahit mag-share lang ng random thoughts mo, nandito lang ako. No pressure to open up, no need to explain everything, and no judgment. I'll gladly listen whenever you're ready. I hope you know na you have someone you can turn to, and you don't always have to go through things alone.
+
+Here's to another year of growing, learning, new adventures, and little miracles. Sana mas maging gentle ang mundo sa'yo this coming year, and may you always find reasons to keep going and look forward to what's ahead.
+
+Merry Christmas again, Evren! Take care always. Wishing you nothing but good things. ❤️`,
+    closing: "Sincerely,",
+    name: "Kesh",
+    ps: ""
+  },
+  finaleTitle: "Merry Christmas, Evren",
+  finaleSub:   "Take your time. The lanterns will be here whenever you want them."
+};
+
+const $ = id => document.getElementById(id);
+const dpr = Math.min(devicePixelRatio || 1, 2);
+
+/* ---------- night sky ---------- */
+const sky = $('sky'), sctx = sky.getContext('2d'); let W, H, dots = [], flakes = [], clock = 0, lastT = performance.now();
+function sizeSky(){
+  W = innerWidth; H = innerHeight; sky.width = W * dpr; sky.height = H * dpr; sky.style.width = W + 'px'; sky.style.height = H + 'px'; sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  dots = Array.from({ length: Math.floor(W * H / 5000) }, () => ({ x: Math.random() * W, y: Math.random() * H * .7, r: .4 + Math.random() * 1.4, ph: Math.random() * 6.28, sp: .5 + Math.random() * 1.5 }));
+  flakes = Array.from({ length: Math.min(140, Math.floor(W * H / 10000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.6, v: 18 + Math.random() * 40, sw: Math.random() * 6.28, a: .35 + Math.random() * .55 }));
+}
+sizeSky(); addEventListener('resize', sizeSky);
+(function loop(now){
+  const dt = Math.min(.05, (now - lastT) / 1000); lastT = now; clock += dt; sctx.clearRect(0, 0, W, H);
+  for (const d of dots){ sctx.fillStyle = `rgba(230,245,255,${.25 + .65 * Math.abs(Math.sin(clock * d.sp + d.ph))})`; sctx.beginPath(); sctx.arc(d.x, d.y, d.r, 0, 6.283); sctx.fill(); }
+  for (const f of flakes){ f.sw += dt * 1.1; f.x += Math.sin(f.sw) * 14 * dt; f.y += f.v * dt; if (f.y > H + 6){ f.y = -6; f.x = Math.random() * W; } sctx.fillStyle = `rgba(255,252,245,${f.a})`; sctx.beginPath(); sctx.arc(f.x, f.y, f.r, 0, 6.283); sctx.fill(); }
+  requestAnimationFrame(loop);
+})(lastT);
+
+(function(){
+  let o = '<path d="M0 30 Q18 18 36 28 T70 24 T100 30 V55 H0Z" fill="#0f2447"/><path d="M0 38 Q25 28 50 36 T100 34 V55 H0Z" fill="#0a1a38"/>';
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  for (let i = 0; i < 26; i++){ const x = rnd(-2, 102), y = rnd(36, 53), s = rnd(2.4, 5.5), c = i % 3 ? '#07132b' : '#0b1d3d';
+    o += `<g transform="translate(${x} ${y})"><polygon points="0,${-s * 2.6} ${s * .8},${-s * .9} ${-s * .8},${-s * .9}" fill="${c}"/><polygon points="0,${-s * 1.9} ${s * 1.05},0 ${-s * 1.05},0" fill="${c}"/><polygon points="0,${-s * 2.6} ${s * .3},${-s * 2.1} ${-s * .3},${-s * 2.1}" fill="#cfe6ff" opacity=".6"/></g>`;
+    if (i % 5 === 0) o += `<circle cx="${x + rnd(-1, 1)}" cy="${y - s * 1.2}" r=".45" fill="#ffd27a"/>`; }
+  o += '<g transform="translate(76 44)"><rect x="-6" y="-5" width="12" height="7" fill="#1a1020"/><polygon points="-7.5,-5 0,-10 7.5,-5" fill="#e8f2ff"/><rect x="-3.5" y="-3.6" width="2.6" height="2.8" fill="#ffc15e"/><rect x="1.2" y="-3.6" width="2.6" height="2.8" fill="#ffc15e"/><rect x="3.2" y="-9.6" width="1.6" height="3" fill="#1a1020"/></g>';
+  o += '<ellipse cx="76" cy="48" rx="14" ry="2" fill="rgba(255,190,90,.18)"/><rect x="0" y="50" width="100" height="5" fill="#dbe9fb" opacity=".9"/>';
+  $('scene').innerHTML = o;
+})();
+
+/* ---------- sounds + lanterns ---------- */
+let ac = null;
+function bell(f, d = 2, v = .06){
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    const t = ac.currentTime, o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
+    o.type = o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2.76; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); o2.connect(g); g.connect(ac.destination); o.start(t); o2.start(t); o.stop(t + d + .05); o2.stop(t + d + .05); } catch(_){}
+}
+const chime = () => [659, 784, 988].forEach((f, i) => setTimeout(() => bell(f, 2.2, .05), i * 220));
+function launch(w, dur){
+  const l = document.createElement('div'); l.className = 'lan';
+  l.style.cssText = `--x:${6 + Math.random() * (innerWidth > 600 ? 76 : 68)}%;--w:${w}px;--dur:${dur}s`;
+  l.innerHTML = '<div class="sway"><div class="lb"></div></div>'; l.addEventListener('animationend', () => l.remove()); document.body.appendChild(l);
+}
+const ambient = () => { if (!document.hidden) launch(46 + Math.random() * 40, 22 + Math.random() * 10); };
+setInterval(ambient, 5000); ambient();
+
+/* ---------- the letter ---------- */
+const rd = $('rd'), paper = $('paper'); let opened = false;
+function openLetter(){
+  const L = CFG.letter, paras = L.body.trim().split(/\n\s*\n/); let i = 0; paper.innerHTML = ''; paper.scrollTop = 0;
+  const add = (cls, t) => { const p = document.createElement('p'); p.className = 'ln ' + cls; p.textContent = t; p.style.setProperty('--i', i++); paper.appendChild(p); return p; };
+  add('greet', L.greeting).id = 'pTitle'; paras.forEach(t => add('', t.trim())); add('sign', L.closing + '\n' + L.name); if (L.ps) add('', L.ps);
+  const foot = document.createElement('div'); foot.className = 'foot'; foot.innerHTML = '<button class="btn" id="close">Close</button>'; paper.appendChild(foot);
+  $('close').addEventListener('click', closeLetter);
+  $('h1').textContent = ''; $('sub').textContent = '';
+  rd.classList.add('on'); chime(); setTimeout(() => $('close').focus(), 1600);
+}
+function closeLetter(){
+  rd.classList.remove('on'); document.body.classList.add('glow'); bell(1319, 3, .05);
+  $('h1').textContent = CFG.finaleTitle; $('sub').textContent = CFG.finaleSub;
+  if (!opened){ opened = true; const d = $('dock'); d.classList.remove('hidden'); d.insertAdjacentHTML('beforeend', '<a class="btn soft" href="evren1.html">Back to the lanterns</a>'); }
+  for (let k = 0; k < 4; k++) setTimeout(() => launch(60 + Math.random() * 40, 20), k * 700);
+}
+$('again').addEventListener('click', openLetter);
+addEventListener('keydown', e => { if (e.key === 'Escape' && rd.classList.contains('on')) closeLetter(); });
+
+/* ---------- arrive from the golden lantern ---------- */
+setTimeout(() => $('flash').classList.add('out'), 150);
+setTimeout(() => $('flash').remove(), 3200);
+setTimeout(openLetter, 2600);
+</script>
+</body>
+</html>
